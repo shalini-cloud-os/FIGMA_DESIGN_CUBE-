@@ -1,0 +1,346 @@
+/* =============================================================
+   HERO-SECTION.CSS
+   Navbar + Hero share one full-bleed background.
+
+   Vertical scaling anchor: 794px Figma = 100vh (1080px screen)
+     vh = (figma_px / 794) * 100
+     vw = (figma_px / 1456) * 100
+   ============================================================= */
+
+/* ── Shared wrapper ─────────────────────────────────────────── */
+
+/*
+ * Figma: Frame 1000004441 — 1456 × 794px
+ * 794 / 794 * 100 = 100vh  ← fills exactly one screen height
+ */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: var(--h-hero);          /* 88.22vh  ← 794px */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: 
+    url('../assets/hero-bg.jpg')
+    center / cover no-repeat;
+}
+
+.hero-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =============================================================
+   NAVBAR
+   Figma: Navbar / 3 / — 1456.25 × 72.81px
+   72 / 794 * 100 = 9.07vh
+   padding: 0 64.72px → 64/1456*100 = 4.40vw
+   ============================================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Opaque once user scrolls past hero */
+.navbar.scrolled {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0.22vh 1.78vh rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Figma: Container — 1326.81 × 49px, padding 0 64.72px */
+.nav-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-64);         /* 4.40vw  ← 64px */
+  height: var(--h-navbar);            /* 9.07vh  ← 72px */
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);               /* 2.20vw  ← 32px */
+}
+
+/* Figma: GTG logo — 125 × 47px, font-size 30px, weight 800 */
+.nav-logo {
+  font-size: clamp(20px, var(--fs-logo), 36px);  /* 2.06vw ← 30px */
+  font-weight: 800;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+/* Figma: nav links — font-size 16.18px, gap 32.36px */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);               /* 2.20vw  ← 32px */
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-links a {
+  font-size: clamp(13px, var(--fs-nav), 18px);   /* 1.11vw ← 16px */
+  font-weight: 400;
+  color: var(--navy);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--green-dark); }
+
+/* Dropdown */
+.nav-dropdown { position: relative; }
+
+.nav-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);                /* 0.27vw  ← 4px */
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  left: 0;
+  flex-direction: column;
+  min-width: 9.62vw;                  /* 140px */
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.55vw;             /* 8px */
+  box-shadow: 0 0.89vh 2.67vh rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.nav-dropdown:hover .dropdown-menu { display: flex; }
+
+.dropdown-menu a {
+  padding: var(--vspace-10) var(--space-16);
+  font-size: clamp(12px, 0.96vw, 16px);  /* 14px */
+  color: var(--green-dark);
+  transition: background 0.15s;
+}
+
+.dropdown-menu a:hover { background: #f0fdf4; }
+
+/* Figma: Frame 1000004125 — 195 × 49px, gap 12px */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);               /* 0.82vw  ← 12px */
+  flex-shrink: 0;
+}
+
+/* Figma: fi_2811790 search icon — 38 × 38px */
+.nav-search {
+  width: 2.61vw;                      /* 38px */
+  height: 2.61vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.nav-search:hover { background: rgba(255, 255, 255, 0.4); }
+
+/* Figma: Button-Large — 145 × 49px, padding 16px 28px */
+.nav-cta {
+  padding: var(--vspace-16) var(--space-28);
+  font-size: clamp(13px, var(--fs-nav), 18px);
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 0.34vw;                        /* 5px */
+  padding: 0.41vw;                    /* 6px */
+  margin-left: auto;
+}
+
+.hamburger span {
+  display: block;
+  width: 1.65vw;                      /* 24px */
+  height: 0.22vh;                     /* 2px */
+  background: var(--green-dark);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(0.88vh) rotate(45deg); }  /* 7px / 794 */
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-0.88vh) rotate(-45deg); }
+
+/* =============================================================
+   HERO CONTENT
+   Figma: Frame 1000004270 — left: 74px, width: 692px
+   padding-left: 74/1456*100 = 5.08vw
+   ============================================================= */
+
+.hero-content {
+  width: 100%;
+  max-width: var(--w-hero-content);   /* 52.20vw ← 760px */
+  padding: var(--vspace-40) var(--space-74) var(--vspace-80);
+  /* 5.04vh top | 5.08vw left | 10.08vh bottom */
+  display: flex;
+  flex-direction: column;
+  gap: var(--vspace-40);              /* 5.04vh  ← 40px */
+  flex: 1;
+  justify-content: center;
+}
+
+/*
+ * Figma: Frame 1000004249 — badge pill
+ * 356 × 40px, padding 8px 16px
+ */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);                /* 0.55vw  ← 8px */
+  padding: var(--vspace-8) var(--space-16);  /* 1.01vh 1.10vw */
+  background: var(--grad-text);
+  border-radius: 10000px;
+  color: #fff;
+  font-size: clamp(12px, var(--fs-body), 16px);
+  font-weight: 300;
+  width: fit-content;
+  animation: fadeInDown 0.6s ease both;
+}
+
+/*
+ * Figma: "Live your best life." — 692 × 63px
+ * font-size: 56px, letter-spacing: -1.33px
+ * 56/1456*100 = 3.85vw
+ */
+.hero-title {
+  font-size: clamp(32px, var(--fs-hero-h1), 64px);  /* 3.85vw ← 56px */
+  font-weight: 700;
+  letter-spacing: -0.09vw;           /* -1.33px */
+  color: var(--green-dark);
+  line-height: 1.12;
+  animation: fadeInUp 0.7s ease 0.1s both;
+}
+
+/*
+ * Figma: Frame 1000004266 — stats row
+ * 545.5 × 86px, gap 24px
+ */
+.hero-stats {
+  display: flex;
+  gap: var(--space-24);               /* 1.65vw  ← 24px */
+  animation: fadeInUp 0.7s ease 0.2s both;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vspace-18);              /* 2.27vh  ← 18px */
+}
+
+/*
+ * Figma: "10x" / "9" / "20K+" — font-size 72px, weight 700
+ * 72/1456*100 = 4.95vw
+ */
+.hero-stat-num {
+  font-size: clamp(36px, var(--fs-stat-lg), 80px);  /* 4.95vw ← 72px */
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/*
+ * Figma: "power" / "ingredients" / "happy customers"
+ * font-size: 22px  → 22/1456*100 = 1.51vw
+ */
+.hero-stat-label {
+  font-size: clamp(14px, var(--fs-stat-lb), 24px);  /* 1.51vw ← 22px */
+  font-weight: 300;
+  color: #0D542B;
+}
+
+/*
+ * Figma: Button-Large — 185.33 × 48px, padding 12px 16px
+ */
+.hero-cta {
+  width: fit-content;
+  padding: var(--vspace-12) var(--space-16);
+  animation: fadeInUp 0.7s ease 0.3s both;
+}
+
+/* =============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================= */
+
+/* Tablet ≤1024px */
+@media (max-width: 1024px) {
+  .nav-container { padding: 0 var(--space-32); }
+  .nav-links,
+  .nav-actions .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--h-navbar);
+    left: 0; right: 0;
+    background: #fff;
+    padding: 3.02vh 2.20vw;           /* 24/794 3.02vh */
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1.01vh 3.02vh rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    animation: slideDown 0.25s ease;
+  }
+
+  .nav-links.open a {
+    padding: 1.76vh 0;                /* 14/794 */
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 18px;
+  }
+
+  .nav-links.open .dropdown-menu {
+    display: flex;
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding-left: 1.10vw;
+    background: transparent;
+  }
+
+  .nav-links.open .dropdown-menu a {
+    border-bottom: none;
+    font-size: 16px;
+  }
+
+  .nav-actions { display: flex; }
+  .nav-actions .nav-cta { display: none; }
+}
+
+/* Mobile ≤768px */
+@media (max-width: 768px) {
+  .nav-container   { padding: 0 20px; }
+  .hero-section    { min-height: 60vh; }
+  .hero-content    { padding: 4vh 20px 6vh; gap: 3vh; max-width: 100%; }
+  .hero-title      { font-size: clamp(28px, 5vw, 40px); }
+  .hero-stats      { gap: 3vw; flex-wrap: wrap; }
+  .hero-stat-num   { font-size: clamp(28px, 6vw, 48px); }
+  .hero-stat-label { font-size: clamp(12px, 2vw, 18px); }
+}
+
+/* Small mobile ≤480px */
+@media (max-width: 480px) {
+  .hero-stats { flex-direction: column; gap: 2vh; }
+}

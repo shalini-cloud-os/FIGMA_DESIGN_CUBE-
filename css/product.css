@@ -1,0 +1,838 @@
+/* =============================================================
+   PRODUCT.CSS — Product section (gallery + purchase options)
+
+   Vertical anchor: 794px Figma = 100vh
+     vh = (figma_px / 794) * 100
+     vw = (figma_px / 1456) * 100
+
+   Key Figma measurements:
+     Section padding top/bottom : 80px  → 10.08vh
+     Gallery main image height  : 673px → 84.76vh
+     Thumbnail height           : 130px → 16.37vh
+     Radio card min-height      : 146px → 18.39vh
+     Sub img height             : 144px → 18.14vh
+     Feature img height         :  94px → 11.84vh
+   ============================================================= */
+
+/* ── Section wrapper ────────────────────────────────────────── */
+.product-section {
+  padding: var(--vspace-80) var(--space-64);   /* 8.89vh 4.40vw */
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Two-column layout ──────────────────────────────────────── */
+/* Figma: Frame 1000004179 — 1328 × 1094.9px, gap 108px */
+.product-container {
+  display: flex;
+  gap: var(--space-108);              /* 7.42vw  ← 108px */
+  align-items: flex-start;
+  max-width: 91.07vw;                 /* 1326px  ← Figma container */
+  margin: 0 auto;
+}
+
+/* ── LEFT COLUMN: Image Gallery ─────────────────────────────── */
+
+/* Figma: Frame 1000004162 — 610 × 992.99px */
+.product-gallery {
+  flex: 0 0 var(--w-gallery);         /* 41.89vw ← 610px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--vspace-30);              /* 3.33vh  ← 30px */
+}
+
+/*
+ * Figma: Rectangle 6723 — 610 × 672.99px
+ * 610/1456*100 = 41.89vw | 673/794*100 = 84.76vh
+ */
+.gallery-main-wrap {
+  position: relative;
+  width: 41.89vw;                     /* 610px */
+  height: var(--h-gallery-main);      /* 84.76vh ← 673px */
+  border-radius: 1.10vw;
+  overflow: hidden;
+}
+
+.gallery-main {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.10vw;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.gallery-img.active { opacity: 1; }
+
+/*
+ * Figma: Slider Buttons — 38.9 × 38.9px
+ * 38.9/1456*100 = 2.67vw
+ */
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.67vw;                      /* 38.9px */
+  height: 2.67vw;
+  border-radius: 50%;
+  border: 0.07vw solid var(--green-dark);   /* 1px */
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.gallery-arrow:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Figma: left arrow at 28.91px, right at 541.22px */
+.gallery-prev { left: 1.99vw; }       /* 29px */
+.gallery-next { right: 1.99vw; }
+
+/*
+ * Figma: Slider Dots — bottom ~18px from image bottom
+ * 18/794*100 = 2.27vh
+ */
+.gallery-dots {
+  position: absolute;
+  bottom: 2.27vh;                     /* 18px */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.55vw;                        /* 8px */
+  z-index: 2;
+}
+
+.gallery-dot {
+  width: 0.55vw;                      /* 8px */
+  height: 0.55vw;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.07vw solid var(--green-dark);
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.gallery-dot.active { background: var(--green-dark); }
+
+/*
+ * Figma: thumbnail row — 4 thumbs, each ~130 × 130px
+ * 130/1456*100 = 8.93vw | 130/794*100 = 16.37vh
+ */
+.gallery-thumbs {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.gallery-thumb {
+  flex: 1;
+  height: var(--h-gallery-thumb);     /* 16.37vh ← 130px */
+  object-fit: cover;
+  border-radius: 1.10vw;             /* 16px */
+  cursor: pointer;
+  border: 0.14vw solid transparent;  /* 2px */
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.gallery-thumb:hover  { transform: scale(1.03); }
+.gallery-thumb.active { border-color: var(--green-dark); }
+
+/* ── RIGHT COLUMN: Product Info ─────────────────────────────── */
+
+/* Figma: Frame 1000004166 — 610 × 1094.9px */
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vspace-24);              /* 2.67vh  ← 24px */
+}
+
+.product-header     { display: flex; flex-direction: column; gap: var(--vspace-20); }
+.product-title-wrap { display: flex; flex-direction: column; gap: var(--vspace-8); }
+
+/*
+ * Figma: "GTG Perfumes" — 254 × 44px, font-size 36px, weight 600
+ * 36/1456*100 = 2.47vw
+ */
+.product-title {
+  font-size: clamp(22px, var(--fs-h2), 42px);   /* 2.47vw ← 36px */
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);                /* 0.41vw  ← 6px */
+}
+
+.stars       { display: flex; gap: 0.14vw; }
+.rating-text { font-size: clamp(11px, var(--fs-small), 15px); font-weight: 300; color: var(--green-dark); }
+
+/* Figma: description — 610 × 60px, font-size 16.18px, line-height 20px */
+.product-desc {
+  font-size: clamp(13px, var(--fs-body), 18px);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--green-dark);
+  text-align: justify;
+}
+
+/* ── Fragrance radio cards ─────────────────────────────────── */
+
+/* Figma: "Choose a Fragrance" label — 16.18px */
+.option-label {
+  font-size: 16.1806px;
+  line-height: 20px;
+  font-weight: 300;
+  color: #032e15;
+  margin: 0 0 8px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 11.62px;
+}
+
+/*
+ * Figma: Rectangle 6707/6708/6709 — 127.11 × 145.89px each
+ * 127/1456*100 = 8.72vw | 146/794*100 = 18.39vh
+ */
+.radio-card {
+  position: relative;
+  width: 127.11px;
+  height: 145.89px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 8px 8px 10px;
+  background: #F9F9F9;
+  border: 0.824901px solid #ffffff;
+  border-radius: 4.9494px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.radio-card input[type="radio"] {
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  accent-color: var(--green-dark);
+}
+
+.radio-card.active,
+.radio-card:has(input:checked) {
+  border-color: var(--green-dark);
+  background: #fff;
+}
+
+/* Figma: "BEST-SELLER" badge — 59.9 × 12px */
+.radio-badge {
+  position: absolute;
+  top: 0; left: 0;
+  background: var(--grad);
+  color: #fff;
+  font-size: 7.37px;
+  line-height: 9px;
+  font-weight: 700;
+  padding: 5.58141px 4.9494px;
+  border-radius: 4.9494px 0;
+}
+
+/*
+ * Figma: perfume bottle images in cards — 54.88 × 94px
+ * 55/1456*100 = 3.78vw | 94/794*100 = 11.84vh
+ */
+.radio-card img {
+  width: 54.88px;
+  height: 94px;
+  object-fit: cover;
+}
+
+/* Figma: fragrance name — 13.2px */
+.radio-name {
+  font-size: 13.1984px;
+  line-height: 16px;
+  font-weight: 300;
+  color: var(--gray);
+}
+
+.radio-card.active .radio-name,
+.radio-card:has(input:checked) .radio-name {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Subscription / purchase-type cards ────────────────────── */
+
+.purchase-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 610px;
+  height: 839.63px;
+}
+
+.subscription-card {
+  border: 1.01129px solid #b8b8b8;
+  border-radius: 6.06773px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+  background: #fff;
+  position: relative;
+}
+
+/* Figma: Rectangle 6689 — gradient header 609.97 × 43.49px */
+.subscription-card:first-child {
+  width: 610px;
+  height: 772px;
+}
+
+.subscription-card:first-child::before {
+  content: 'Most Popular';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 609.97px;
+  height: 43.49px;
+  background: linear-gradient(270deg, #032E15 0%, #008236 51.92%, #00C950 100%);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 20.2258px;
+  line-height: 24px;
+  font-weight: 700;
+  border-bottom: 1.01129px solid #b8b8b8;
+  border-radius: 6.06773px 6.06773px 0 0;
+}
+
+/* Figma: subscription header row — padding ~16px 20px */
+.subscription-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 11px 17px 11px 22.18px;
+  cursor: pointer;
+  background: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sub-radio-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);               /* 0.82vw  ← 12px */
+}
+
+.sub-radio-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sub-radio-label input[type="radio"] { display: none; }
+
+/* Figma: Ellipse 7 — 17 × 17px */
+.sub-radio-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 0.811482px solid #00c950;
+  background: #F8F8F8;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.sub-radio-label input:checked + .sub-radio-dot { border-color: var(--green-light); }
+
+.sub-radio-label input:checked + .sub-radio-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10.2px;
+  height: 10.2px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(3, 46, 21, 0.6) 0%, rgba(1, 102, 48, 0.6) 100%);
+}
+
+/* Figma: "Single Subscription" — font-size 20px, letter-spacing 0.9px */
+.sub-title {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 300;
+  color: var(--green-dark);
+  letter-spacing: 0.9px;
+}
+
+.sub-price {
+  display: flex;
+  align-items: center;
+  gap: 10.11px;
+}
+
+/* Figma: "$99.99" — font-size 20px, weight 700 */
+.price-current {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--green-dark);
+  letter-spacing: 0.9px;
+}
+
+/* Figma: "$146" strikethrough — font-size 20px, weight 300 */
+.price-original {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 300;
+  color: var(--border);
+  text-decoration: line-through;
+  letter-spacing: 0.9px;
+}
+
+/* Expandable body */
+.subscription-body {
+  padding: 11px 31px 26px 53.02px;
+  background: #fff;
+}
+
+.sub-fragrance-block {
+  width: 404.57px;
+  margin-bottom: 14px;
+}
+
+.sub-divider {
+  width: 525.68px;
+  border-top: 1.01129px solid #919798;
+  margin-bottom: 18px;
+}
+
+.sub-image-row {
+  display: flex;
+  gap: 15px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.sub-img-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 166.73px;
+  min-height: 219.53px;
+  box-sizing: border-box;
+  border: 1.01129px solid #919798;
+  border-radius: 6.06773px;
+  padding: 8px 10px 10px;
+}
+
+/*
+ * Figma: Image_fx (14)-Photoroom — 84.07 × 144px
+ * 84/1456*100 = 5.77vw | 144/794*100 = 18.14vh
+ */
+.sub-img-box img {
+  width: 84.07px;
+  height: 144px;
+  object-fit: cover;
+  border-radius: 0;
+  border: 0;
+}
+
+.sub-img-label {
+  font-size: 16.18px;
+  line-height: 20px;
+  color: #6F7577;
+}
+
+.sub-features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 219.53px;
+}
+
+.sub-feature-row {
+  display: flex;
+  flex: 1;
+  gap: 46px;
+  min-height: 219.53px;
+  box-sizing: border-box;
+  border: 1.01129px solid #919798;
+  border-radius: 6.06773px;
+  padding: 44px 33px 31px;
+}
+
+/* Figma: feature images — 54.88 × 94px | 94/794*100 = 11.84vh */
+.sub-feature-img {
+  width: 54.88px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 4.9494px;
+}
+
+.sub-whats-included {
+  font-size: 16.1806px;
+  line-height: 20px;
+  font-weight: 300;
+  color: var(--green-dark);
+  margin: 0 0 10px;
+}
+
+.sub-perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-perks li {
+  display: flex;
+  align-items: center;
+  gap: 6.07px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 300;
+  color: var(--green-dark);
+  letter-spacing: 0.9px;
+  text-transform: capitalize;
+}
+
+.seal-check {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.seal-check::before {
+  content: "";
+  position: absolute;
+  left: 9.38%;
+  right: 9.38%;
+  top: 9.38%;
+  bottom: 9.38%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(3, 46, 21, 0.6) 0%, rgba(1, 102, 48, 0.6) 100%);
+  opacity: 0.2;
+}
+
+.seal-check::after {
+  content: "";
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  top: 6.25%;
+  bottom: 6.25%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(3, 46, 21, 0.6) 0%, rgba(1, 102, 48, 0.6) 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.2 7.2l1.6 1.6L9.8 4.9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% 75% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.2 7.2l1.6 1.6L9.8 4.9' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% 75% no-repeat;
+}
+
+/*
+ * Figma: Button-Large (Add to Cart) — 610 × 52.27px
+ * padding 12.14px 24.27px
+ */
+.btn-cart {
+  width: 100%;
+  padding: var(--vspace-12) var(--space-24);
+  font-size: clamp(14px, 1.25vw, 20px);  /* 18px */
+  border-radius: 100px;
+}
+
+.subscription-card.collapsed {
+  width: 609.97px;
+  height: 56.63px;
+}
+
+/* Clean subscription frame replication */
+.purchase-options {
+  width: 610px;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  gap: 11px;
+}
+
+.subscription-card,
+.subscription-card:first-child,
+.subscription-card.collapsed {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border: 1px solid #b8b8b8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.subscription-card:first-child::before {
+  width: 100%;
+  height: 43px;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.subscription-header {
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: 6px;
+}
+
+#singleSub .subscription-header {
+  border-radius: 0 0 6px 6px;
+}
+
+.sub-radio-wrap {
+  gap: 12px;
+}
+
+.sub-title,
+.price-current,
+.price-original {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.9px;
+}
+
+.price-original {
+  opacity: 0.45;
+}
+
+.subscription-body {
+  padding: 10px 30px 24px 30px;
+}
+
+#doubleSubBody {
+  display: none;
+}
+
+.sub-fragrance-block {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.option-label {
+  margin: 0 0 10px;
+}
+
+.sub-divider {
+  width: 100%;
+  margin: 8px 0 16px;
+}
+
+.radio-group {
+  width: 100%;
+  gap: 10px;
+}
+
+.radio-card,
+.radio-card-static {
+  width: calc((100% - 20px) / 3);
+  height: 146px;
+  border-radius: 5px;
+  background: #f9f9f9;
+  border: 1px solid #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 8px;
+}
+
+.radio-card img,
+.radio-card-static img {
+  width: 55px;
+  height: 94px;
+  object-fit: cover;
+  align-self: center;
+  margin-top: auto;
+}
+
+.radio-card-static .radio-name,
+.radio-card .radio-name {
+  font-size: 14px;
+  line-height: 1.2;
+  position: absolute;
+  top: 9px;
+  left: 24px;
+  margin: 0;
+}
+
+.radio-card-static::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1px solid #b8b8b8;
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  background: #fff;
+}
+
+.radio-card-static.active::before {
+  border-color: #00c950;
+  background: radial-gradient(circle at center, #00a64a 45%, #fff 46%);
+}
+
+.radio-card input[type="radio"] {
+  top: 10px;
+  left: 8px;
+}
+
+.sub-image-row {
+  gap: 12px;
+  align-items: stretch;
+}
+
+.sub-img-box {
+  width: 32%;
+  min-width: 150px;
+  min-height: 219.53px;
+  padding: 8px;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.sub-features {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 219.53px;
+}
+
+.sub-feature-row {
+  width: 100%;
+  flex: 1;
+  min-height: 219.53px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 20px;
+  gap: 40px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.sub-perks {
+  padding-left: 0;
+}
+
+.sub-perks li {
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.sub-img-label {
+  order: -1;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.sub-img-box img {
+  align-self: center;
+}
+
+.sub-feature-label {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 128.31px;
+  height: 20px;
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-weight: 300;
+  font-size: 16.18px;
+  line-height: 20px;
+  text-align: justify;
+  color: #6f7577;
+}
+
+.sub-feature-label strong {
+  font-weight: 700;
+  color: #032e15;
+}
+
+/* =============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================= */
+
+@media (max-width: 1024px) {
+  .product-section   { padding: 7.56vh 3.30vw; }
+  .product-container { flex-direction: column; gap: 6.30vh; max-width: 100%; }
+  .product-gallery   { flex: none; width: 100%; }
+  .gallery-main-wrap { width: 100%; height: 66.75vh; }  /* ~530px */
+  .gallery-thumbs    { gap: 1.10vw; }
+  .gallery-thumb     { height: 13.85vh; }               /* ~110px */
+  .purchase-options,
+  .subscription-card:first-child,
+  .subscription-card.collapsed {
+    width: 100%;
+    min-height: unset;
+    height: auto;
+  }
+
+  .subscription-card:first-child::before,
+  .sub-divider {
+    width: 100%;
+  }
+
+  .sub-feature-row {
+    gap: 16px;
+    padding: 24px 16px;
+  }
+
+  .sub-fragrance-block {
+    width: 100%;
+  }
+
+  .radio-group {
+    gap: 8px;
+  }
+
+  .radio-card {
+    width: calc((100% - 16px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .product-section   { padding: 5.04vh 20px; }
+  .gallery-main-wrap { height: 50.38vh; }               /* ~400px */
+  .gallery-thumbs    { gap: 8px; }
+  .gallery-thumb     { height: 11.34vh; }               /* ~90px */
+  .radio-group       { gap: 8px; }
+  .radio-card        { min-height: 16.37vh; }           /* ~130px */
+  .radio-card img    { width: 8vw; height: 10.08vh; }
+}
+
+@media (max-width: 480px) {
+  .product-gallery   { width: 100%; }
+  .gallery-main-wrap { height: 41.56vh; }               /* ~330px */
+}

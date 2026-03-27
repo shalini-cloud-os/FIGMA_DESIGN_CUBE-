@@ -1,0 +1,96 @@
+/* =============================================================
+   STATS.CSS — Full-width green stats banner
+
+   Figma canvas: 1456 × 900 px
+   vw = (figma_px / 1456) * 100
+   vh = (figma_px /  900) * 100
+
+   Key Figma measurements:
+     Frame 1000003852 — 1458.28 × 201.25px
+     201.25 / 900 * 100 = 22.36vh
+     Inner row width    : 1119.98px → 76.92vw
+     Inner row height   :   86.21px →  9.58vh
+     Stat number font   :   40px    →  2.75vw
+     Stat label font    :   16px    →  1.10vw
+     Gap between stats  :   86px    →  5.91vw
+   ============================================================= */
+
+/* ── Section wrapper ────────────────────────────────────────── */
+/* Figma: Frame 1000003852 — 1458.28 × 201.25px */
+.stats-section {
+  background: var(--grad);
+  padding: var(--vspace-56) var(--space-64);   /* 6.22vh 4.40vw */
+  min-height: var(--h-stats-banner);           /* 22.36vh ← 201px */
+  display: flex;
+  align-items: center;
+}
+
+/* ── Inner row ──────────────────────────────────────────────── */
+/* Figma: Frame 1000004026 — 1119.98 × 86.21px */
+.stats-container {
+  width: 76.92vw;                     /* 1120px */
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-86);               /* 5.91vw  ← 86px */
+  justify-content: center;
+  align-items: center;
+}
+
+/* ── Individual stat block ──────────────────────────────────── */
+/* Figma: Frame 1000004025/26/27/28 — 215.5 × 86.21px each */
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--vspace-19);              /* 2.11vh  ← 19px */
+  text-align: center;
+}
+
+/*
+ * Figma: "84%" / "78%" / "89%" / "90%"
+ * font-size: 40px, weight 700
+ * 40/1456*100 = 2.75vw
+ */
+.stat-num {
+  display: block;
+  font-size: clamp(24px, var(--fs-compare), 48px);  /* 2.75vw ← 40px */
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/*
+ * Figma: descriptor text — font-size 16px, weight 300
+ * line-height 19px
+ */
+.stat-desc {
+  font-size: clamp(12px, var(--fs-body), 18px);
+  font-weight: 300;
+  color: #fff;
+  line-height: var(--vspace-19);
+}
+
+/* =============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================= */
+
+/* Tablet ≤1024px: 2×2 grid */
+@media (max-width: 1024px) {
+  .stats-container { gap: 4vw; flex-wrap: wrap; width: 90vw; }
+  .stat-item       { flex: 0 0 calc(50% - 2vw); }
+}
+
+/* Mobile ≤768px */
+@media (max-width: 768px) {
+  .stats-section   { padding: 4vh 20px; min-height: auto; }
+  .stats-container { gap: 3vw; width: 100%; }
+  .stat-item       { flex: 0 0 calc(50% - 1.5vw); }
+  .stat-num        { font-size: clamp(20px, 5vw, 36px); }
+}
+
+/* Small mobile ≤480px: single column */
+@media (max-width: 480px) {
+  .stats-container { flex-direction: column; }
+  .stat-item       { flex: none; width: 100%; }
+}

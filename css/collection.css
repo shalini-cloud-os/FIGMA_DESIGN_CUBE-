@@ -1,0 +1,134 @@
+/* =============================================================
+   COLLECTION.CSS — "Our Collection" section
+
+   Vertical anchor: 794px Figma = 100vh
+     vh = (figma_px / 794) * 100
+     vw = (figma_px / 1456) * 100
+
+   Key Figma measurements:
+     Right image height   : 712px → 89.67vh
+     Accordion max-height : 200px → 25.19vh
+   ============================================================= */
+
+/* ── Section wrapper ────────────────────────────────────────── */
+/* Figma: Frame 1000004357 — 1327 × 712px */
+.collection-section {
+  padding: var(--vspace-80) var(--space-64);   /* 8.89vh 4.40vw */
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Two-column layout ──────────────────────────────────────── */
+/* Figma: gap 77px */
+.collection-container {
+  display: flex;
+  gap: var(--space-77);               /* 5.29vw  ← 77px */
+  align-items: center;
+  max-width: 91.07vw;
+  margin: 0 auto;
+}
+
+/* ── Left column ─────────────────────────────────────────────── */
+
+/* Figma: Frame 1000004356 — 626 × 505px */
+.collection-left {
+  flex: 0 0 var(--w-collection-l);    /* 42.97vw ← 626px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--vspace-33);              /* 3.67vh  ← 33px */
+}
+
+/* ── Accordion ──────────────────────────────────────────────── */
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.67vh;                        /* 15px */
+}
+
+/* Figma: Frame 1000004200 — 626 × 167px, border 1px #CDCDCD, radius 8px */
+.accordion-item {
+  border: 1px solid #CDCDCD;
+  border-radius: 0.55vw;             /* 8px */
+  overflow: hidden;
+}
+
+/*
+ * Figma: Frame 1000004352 — 626 × 78px, padding 24px 32px
+ * "Signature Scents" — font-size 20px, weight 700
+ */
+.accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--vspace-24) var(--space-32);   /* 2.67vh 2.20vw */
+  font-size: clamp(15px, var(--fs-sub-h), 22px);  /* 1.37vw ← 20px */
+  font-weight: 700;
+  color: var(--green-dark);
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.accordion-header:hover { background: #f9fafb; }
+
+.acc-icon {
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+/*
+ * Figma: Frame 1000004353 — 626 × 89px, padding 24px
+ * Body text — font-size 16px, weight 300, color #666
+ */
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 var(--space-24);
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.accordion-item.open .accordion-body {
+  max-height: 25.19vh;                /* 200px → 200/794*100 */
+  padding: 0 var(--space-24) var(--vspace-24);
+}
+
+.accordion-body p {
+  font-size: clamp(13px, var(--fs-body), 18px);
+  font-weight: 300;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* ── Right column: product image ─────────────────────────────── */
+
+.collection-right { flex: 1; }
+
+/*
+ * Figma: pexels-cottonbro-4659793 — 590 × 711px, border-radius 30px
+ * 590/1456*100 = 40.52vw | 712/900*100 = 79.11vh
+ */
+.collection-img {
+  width: 100%;
+  max-width: var(--w-collection-img); /* 40.52vw ← 590px */
+  height: var(--h-collection-img);    /* 79.11vh ← 712px */
+  object-fit: cover;
+  border-radius: 2.06vw;             /* 30px */
+}
+
+/* =============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================= */
+
+@media (max-width: 1024px) {
+  .collection-section   { padding: 6vh 3.30vw; }
+  .collection-container { flex-direction: column-reverse; gap: 4vh; max-width: 100%; }
+  .collection-left      { flex: none; width: 100%; }
+  .collection-img       { height: 44vh; max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .collection-section { padding: 4vh 20px; }
+  .collection-img     { height: 33vh; }
+  .section-title      { font-size: clamp(20px, 4vw, 30px); }
+}

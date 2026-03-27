@@ -1,0 +1,190 @@
+/* =============================================================
+   BASE.CSS — Reset, design tokens, shared utilities, animations
+   =============================================================
+
+   SCALING SYSTEM
+   ──────────────
+   Figma canvas  : 1456 px wide  ×  794 px tall
+   Target screen : 1920 px wide  × 1080 px tall
+
+   Conversion formulas
+     horizontal : vw = (figma_px / 1456) * 100
+     vertical   : vh = (figma_px /  794) * 100
+     font       : vw = (figma_px / 1456) * 100  (width-relative)
+
+   Anchor point: 794px Figma height = 100vh (1080px screen)
+   ============================================================= */
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+
+  /* --- Scaling base units --- */
+  --vw1: 0.0686vw;   /* 1 Figma px → vw  (100/1456) */
+  --vh1: 0.1259vh;   /* 1 Figma px → vh  (100/794)  */
+
+  /* --- Brand colours --- */
+  --green-dark:  #032E15;
+  --green-mid:   #016630;
+  --green-light: #00C950;
+
+  /* --- Gradients --- */
+  --grad:      linear-gradient(180deg, #032E15 0%, #016630 100%);
+  --grad-text: linear-gradient(180deg, rgba(3,46,21,0.6) 0%, rgba(1,102,48,0.6) 100%);
+
+  /* --- Neutral palette --- */
+  --white:  #FFFFFF;
+  --navy:   #162456;
+  --gray:   #919798;
+  --border: #B8B8B8;
+
+  /* --- Typography --- */
+  --font-main:   'Inter', sans-serif;
+  --font-accent: 'Oxanium', sans-serif;
+
+  /* ── Horizontal spacing tokens (figma_px / 1456 * 100)vw ─── */
+  --space-4:    0.27vw;    /*   4px */
+  --space-6:    0.41vw;    /*   6px */
+  --space-8:    0.55vw;    /*   8px */
+  --space-10:   0.69vw;    /*  10px */
+  --space-12:   0.82vw;    /*  12px */
+  --space-16:   1.10vw;    /*  16px */
+  --space-20:   1.37vw;    /*  20px */
+  --space-24:   1.65vw;    /*  24px */
+  --space-28:   1.92vw;    /*  28px */
+  --space-32:   2.20vw;    /*  32px */
+  --space-40:   2.75vw;    /*  40px */
+  --space-48:   3.30vw;    /*  48px */
+  --space-56:   3.85vw;    /*  56px */
+  --space-64:   4.40vw;    /*  64px */
+  --space-74:   5.08vw;    /*  74px */
+  --space-77:   5.29vw;    /*  77px */
+  --space-80:   5.49vw;    /*  80px */
+  --space-86:   5.91vw;    /*  86px */
+  --space-92:   6.32vw;    /*  92px */
+  --space-108:  7.42vw;    /* 108px */
+
+  /* ── Vertical spacing tokens (figma_px / 794 * 100)vh ──────
+     Anchor: 794px Figma = 100vh
+     ────────────────────────────────────────────────────────── */
+  --vspace-8:   1.01vh;    /*   8px  →  8/794*100 */
+  --vspace-10:  1.26vh;    /*  10px  → 10/794*100 */
+  --vspace-12:  1.51vh;    /*  12px  → 12/794*100 */
+  --vspace-16:  2.02vh;    /*  16px  → 16/794*100 */
+  --vspace-18:  2.27vh;    /*  18px  → 18/794*100 */
+  --vspace-19:  2.39vh;    /*  19px  → 19/794*100 */
+  --vspace-20:  2.52vh;    /*  20px  → 20/794*100 */
+  --vspace-24:  3.02vh;    /*  24px  → 24/794*100 */
+  --vspace-30:  3.78vh;    /*  30px  → 30/794*100 */
+  --vspace-33:  4.16vh;    /*  33px  → 33/794*100 */
+  --vspace-40:  5.04vh;    /*  40px  → 40/794*100 */
+  --vspace-56:  7.05vh;    /*  56px  → 56/794*100 */
+  --vspace-57:  7.18vh;    /*  57px  → 57/794*100 */
+  --vspace-60:  7.56vh;    /*  60px  → 60/794*100 */
+  --vspace-64:  8.06vh;    /*  64px  → 64/794*100 */
+  --vspace-72:  9.07vh;    /*  72px  → 72/794*100  ← navbar height */
+  --vspace-80: 10.08vh;    /*  80px  → 80/794*100 */
+
+  /* ── Component heights (figma_px / 794 * 100)vh ─────────────
+     794px Figma = 100vh
+     ────────────────────────────────────────────────────────── */
+  --h-hero:          100vh;    /*  794px → 794/794*100 = 100vh  */
+  --h-navbar:          9.07vh; /*   72px →  72/794*100          */
+  --h-gallery-main:   84.76vh; /*  673px → 673/794*100          */
+  --h-gallery-thumb:  16.37vh; /*  130px → 130/794*100          */
+  --h-collection-img: 89.67vh; /*  712px → 712/794*100          */
+  --h-stats-banner:   25.32vh; /*  201px → 201/794*100          */
+
+  /* ── Component widths (figma_px / 1456 * 100)vw ─────────── */
+  --w-nav-container: 91.07vw;   /* 1326px */
+  --w-hero-content:  52.20vw;   /*  760px */
+  --w-gallery:       41.89vw;   /*  610px */
+  --w-product-info:  41.89vw;   /*  610px */
+  --w-collection-l:  42.97vw;   /*  626px */
+  --w-collection-img:40.52vw;   /*  590px */
+  --w-stats-inner:   76.92vw;   /* 1120px */
+  --w-compare:       65.25vw;   /*  950px */
+  --w-footer-inner:  99.59vw;   /* 1450px */
+
+  /* ── Font sizes (figma_px / 1456 * 100)vw ──────────────────
+     Fonts scale with viewport width, not height
+     ────────────────────────────────────────────────────────── */
+  --fs-logo:        2.06vw;   /*  30px */
+  --fs-nav:         1.11vw;   /*  16px */
+  --fs-hero-h1:     3.85vw;   /*  56px */
+  --fs-stat-lg:     4.95vw;   /*  72px */
+  --fs-stat-lb:     1.51vw;   /*  22px */
+  --fs-h2:          2.47vw;   /*  36px */
+  --fs-body:        1.10vw;   /*  16px */
+  --fs-small:       0.89vw;   /*  13px */
+  --fs-sub-h:       1.37vw;   /*  20px */
+  --fs-compare:     2.75vw;   /*  40px */
+  --fs-footer-logo: 2.89vw;   /*  42px */
+}
+
+/* ── Box-model reset ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Document defaults ──────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  color: var(--green-dark);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* ── Element resets ─────────────────────────────────────────── */
+img    { display: block; max-width: 100%; }
+a      { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Shared utility: primary button ────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--vspace-12) var(--space-28);
+  background: var(--grad);
+  color: #fff;
+  font-weight: 500;
+  font-size: clamp(14px, var(--fs-body), 18px);
+  border-radius: 100px;
+  box-shadow: 0 0.56vh 1.11vh rgba(0, 0, 0, 0.1);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Shared utility: section heading ────────────────────────── */
+.section-title {
+  font-size: clamp(24px, var(--fs-h2), 40px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--green-dark);
+}
+
+/* ── Keyframe animations ────────────────────────────────────── */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-1.78vh); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(1.78vh); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-0.89vh); }
+  to   { opacity: 1; transform: none; }
+}
